@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMD Clothing - Lycra Cotton Stretchable Trousers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* --- General Reset & Fonts --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px; 
+        }
+
+        /* --- Header & Breadcrumbs (Original Simple Styling) --- */
+        .header { background-color: #fff; border-bottom: 1px solid #eee; padding: 10px 0; }
+        .header .container { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 24px; font-weight: bold; color: #000; }
+        .logo span { display: block; font-size: 10px; font-weight: normal; letter-spacing: 2px; margin-top: -5px; }
+        .header-icons { margin-left: auto; }
+        .header-icons a { margin-left: 15px; color: #333; text-decoration: none; font-size: 18px; }
+        
+        .breadcrumbs { margin: 15px 0; font-size: 12px; color: #777; }
+        
+        /* --- Main Product Layout (Original Simple Styling) --- */
+        .product-page { display: flex; gap: 40px; background-color: #fff; padding: 30px; }
+        .product-gallery { display: flex; flex: 1; max-width: 60%; }
+        .thumbnails { display: flex; flex-direction: column; gap: 10px; margin-right: 20px; }
+        .thumbnail-img { width: 70px; height: 90px; border: 1px solid #eee; cursor: pointer; object-fit: cover; transition: border-color 0.2s; }
+        .thumbnail-img.active { border-color: #000; border-width: 2px; }
+        .main-image-container { position: relative; flex-grow: 1; background-color: #f9f9f9; }
+        #mainProductImage { width: 100%; height: auto; display: block; }
+        .product-details { flex: 1; max-width: 40%; }
+        .discount-badge { background-color: #000; color: #fff; padding: 5px 10px; font-weight: bold; }
+        .product-title { font-size: 22px; font-weight: normal; line-height: 1.3; margin-bottom: 10px; }
+        
+        /* Price Formatting (FIXED) */
+        .current-price { font-size: 24px; font-weight: bold; color: #000; margin-right: 10px; }
+        .original-price { text-decoration: line-through; color: #999; margin-right: 10px; font-size: 16px; }
+        .discount-percent { color: red; font-weight: bold; }
+        .option-choice.selected { border-color: #000; font-weight: bold; }
+        .product-details select.option-choice { padding: 10px 15px; width: 100%; max-width: 150px; border-radius: 4px; -webkit-appearance: none; -moz-appearance: none; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-chevron-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E") no-repeat right 10px center; background-size: 12px;}
+        .payment-banner { margin-top: 20px; border: 1px solid #eee; padding: 10px; text-align: center; }
+
+        /* --- Accordion Styles (IMPROVED) --- */
+        .accordion-section { margin-top: 25px; width: 100%; }
+        .accordion-item { border: 1px solid #ddd; margin-bottom: 10px; border-radius: 5px; overflow: hidden; background-color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .accordion-header { padding: 15px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: 600; }
+        .accordion-header:hover { background-color: #f7f7f7; }
+        .accordion-header i.fa-play { margin-right: 0; font-size: 10px; color: #222; transition: transform 0.2s; }
+        .accordion-header.active i.fa-play { transform: rotate(90deg); }
+        .accordion-content { padding: 15px 20px; border-top: 1px solid #eee; display: none; line-height: 1.6; font-size: 14px; }
+        
+        /* --- Reviews Section Styles (IMPROVED & FUNCTIONALLY FIXED) --- */
+        .reviews-section { background-color: #fff; padding: 40px; margin-top: 30px; border-top: 1px solid #eee; }
+        .reviews-grid { display: grid; grid-template-columns: 300px 1fr; gap: 60px; } 
+        
+        /* CORRECT DISPLAY FOR REVIEW LIST CONTAINER */
+        .review-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; } 
+
+        .review-item { 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); border: 1px solid #e0e0e0; padding: 20px; min-height: 180px; 
+            /* RESTORED TO BLOCK/FLEX - the internal card structure */
+            display: flex; 
+            flex-direction: column; justify-content: space-between; border-radius: 8px; 
+        }
+        
+        /* FIX: Ensure filtering respects the parent grid layout */
+        .review-item[style*="display: none"] { 
+            display: none !important; 
+        }
+        /* If item is visible, use flex for internal styling */
+        .review-item[style*="display: flex"] { 
+            display: flex !important; 
+        }
+
+        .review-avatar { width: 45px; height: 45px; border-radius: 50%; margin-right: 15px; object-fit: cover; }
+        .review-item .name { font-weight: 700; font-size: 16px; color: #222; line-height: 1.2; }
+        .review-item p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #333; flex-grow: 1; }
+        .stars { color: #1abc9c !important; }
+
+        /* Review Filter Buttons */
+        .review-filters { display: flex; justify-content: center; gap: 15px; padding-bottom: 15px; margin-bottom: 25px; border-bottom: 1px solid #eee; }
+        .filter-tab { padding: 8px 14px; font-weight: 600; border-radius: 20px; background-color: #f0f0f0; transition: background-color 0.2s; }
+        .filter-tab.active { background-color: #000; color: #fff; }
+
+        /* Review Submission Form */
+        #review-submission { background-color: #fff; padding: 40px; border: 1px solid #eee; margin-top: 40px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+        
+        /* --- FOOTER STYLES (MATCHING IMAGE_FB3C71.PNG) --- */
+        .footer { background-color: #212121; color: #f0f0f0; padding: 40px 0 20px; margin-top: 40px; }
+        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 30px; border-bottom: 1px solid #333; margin: 0 20px; }
+        .footer-logo { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 20px; } 
+        .shop-button { background-color: #c04a39; color: #fff; padding: 10px 20px; text-decoration: none; font-weight: 500; border-radius: 4px; display: inline-block; }
+        .footer-nav { display: flex; flex-grow: 1; justify-content: space-between; margin-left: 50px; }
+        .footer-bottom { padding-top: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin: 0 20px; }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 900px) {
+            .product-page { flex-direction: column; gap: 30px; padding: 20px; }
+            .reviews-grid { grid-template-columns: 1fr; gap: 30px; }
+            .rating-summary { border-right: none; padding-right: 0; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">DMD <span>CLOTHING</span></div>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="far fa-heart"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumbs">
+            <a href="#">Home</a> / <a href="#">MEN'S CLOTHING</a> / <a href="#">FORMAL TROUSERS</a> / <span>Lycra Cotton Stretchable...</span>
+        </div>
+
+        <div class="product-page">
+            
+            <div class="product-gallery">
+                <div class="thumbnails">
+                    <img src="Screenshot 2025-12-07 105403.png" data-src="Screenshot 2025-12-07 105403.png" alt="Product View 1" class="thumbnail-img active">
+                    <img src="Screenshot 2025-11-28 151006.png" data-src="Screenshot 2025-11-28 151006.png" alt="Product View 2" class="thumbnail-img">
+                    <img src="Screenshot 2025-12-07 105530.png" data-src="Screenshot 2025-12-07 105530.png" alt="Product View 3" class="thumbnail-img">
+                    <img src="img4.png" data-src="img4.png" alt="Product View 4" class="thumbnail-img">
+                    <img src="img5.png" data-src="img5.png" alt="Product View 5" class="thumbnail-img">
+                    <img src="img6.png" data-src="img6.png" alt="Product View 6" class="thumbnail-img">
+                </div>
+                <div class="main-image-container">
+                    <img id="mainProductImage" src="Screenshot 2025-12-07 105403.png" alt="Main Product Image" class="main-image">
+                    
+                    <div class="overlay-rating">
+                        <div class="stars">★★★★★</div>
+                        <p>500+ Units Sold</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-details">
+                <div class="discount-badge">FLAT 50% Off</div>
+                <button style="float: right; border: none; background: none; font-size: 20px; cursor: pointer;"><i class="far fa-heart"></i></button>
+
+                <h1 class="product-title">Lycra Cotton Stretchable | Plain Formal Trousers | Polo Fit | Office Wear For Men's | Charcoal Black</h1>
+                <p class="sku">SKU-005</p>
+
+                <div class="price-info">
+                    <span class="current-price">₹ 1,349</span>
+                    <span class="original-price">₹ 2,699</span>
+                    <span class="discount-percent">50% OFF</span>
+                </div>
+                
+                <div class="option-group">
+                    <h4>SIZE:</h4>
+                    <select class="option-choice" id="size-select">
+                        <option value="30">30</option>
+                        <option value="32">32</option>
+                        <option value="34" selected>34</option>
+                        <option value="36">36</option>
+                        <option value="38" disabled>38 (Sold Out)</option>
+                    </select>
+                </div>
+
+                <div class="option-group"><h4>COLOR: CHARCOAL BLACK</h4><div class="option-choices"><div class="option-choice selected">CHARCOAL BLACK</div></div></div>
+                <div class="option-group"><h4>QUANTITY</h4><select class="option-choice" style="padding: 10px; width: 80px;"><option>1</option><option>2</option><option>3</option></select></div>
+
+                <div class="quantity-soldout">
+                    <div class="sold-out-tag">Sold Out</div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <a href="#" style="color: #000; font-weight: bold; font-size: 14px; text-decoration: none;">Details <i class="fas fa-chevron-up"></i></a>
+                </div>
+                
+                <div class="accordion-section">
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" data-target="features-content">Key Features <i class="fas fa-play"></i></div>
+                        <div class="accordion-content" id="features-content">
+                            <p><strong>Fabric:</strong> Premium Lycra Cotton Stretchable (98% Cotton, 2% Lycra).<br><strong>Fit:</strong> Polo Fit (Slim/Tapered).<br><strong>Occasion:</strong> Ideal for Office Wear, Business Casual, and Evening Events.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" data-target="size-content">Size Chart <i class="fas fa-play"></i></div>
+                        <div class="accordion-content" id="size-content">
+                            <p>Waist size is measured in inches. We recommend sizing up if you are between sizes for a comfortable fit.</p>
+                            <ul>
+                                <li>Size 30: 29.5 inch waist</li>
+                                <li>Size 34: 33.5 inch waist (Selected)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" data-target="shipping-content">Shipping Policy <i class="fas fa-play"></i></div>
+                        <div class="accordion-content" id="shipping-content">
+                            <p>Standard delivery time is 5-7 business days across India. Express shipping available at checkout.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" data-target="return-content">Return / Exchange Policy <i class="fas fa-play"></i></div>
+                        <div class="accordion-content" id="return-content">
+                            <p>Free returns or exchanges within 7 days of delivery, provided the item is unused with original tags.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" data-target="vendor-content">Vendor's Details <i class="fas fa-play"></i></div>
+                        <div class="accordion-content" id="vendor-content">
+                            <p>Sold By: DMD Clothing Co., Mumbai, India. <br>Customer Support: support@dmdclothing.com</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" data-target="description-content">Description <i class="fas fa-play"></i></div>
+                        <div class="accordion-content" id="description-content">
+                            <p>These charcoal black trousers blend premium formal style with modern stretchable comfort, perfect for long office hours.</p>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="payment-banner">
+                    <img src="cashpayements.png" alt="Cashfree Payments" style="width: 100%; max-width: 300px;">
+                </div>
+            </div>
+        </div>
+        
+        <hr>
+
+        <div class="reviews-section">
+            <div class="reviews-header">
+                <p class="happy-customers">1,850+ Happy Customers</p>
+                <h2>Customer Reviews & Feedback</h2>
+            </div>
+            
+            <div class="reviews-grid">
+                
+                <div class="rating-summary">
+                    <h3>Overall Rating</h3>
+                    <div class="average-rating">4.7 <span style="font-size: 18px; color: #777;">/ 5</span></div>
+                    <div class="stars" style="font-size: 24px;">★★★★☆</div>
+                    <p class="total-ratings">Based on 1850 reviews</p>
+
+                    <div class="rating-bar-group"><span>5 <i class="fas fa-star"></i></span><div class="rating-bar"><div class="rating-bar-fill" style="width: 80%;"></div></div> (1480)</div>
+                    <div class="rating-bar-group"><span>4 <i class="fas fa-star"></i></span><div class="rating-bar"><div class="rating-bar-fill" style="width: 10%;"></div></div> (185)</div>
+                    <div class="rating-bar-group"><span>3 <i class="fas fa-star"></i></span><div class="rating-bar"><div class="rating-bar-fill" style="width: 5%;"></div></div> (92)</div>
+                    <div class="rating-bar-group"><span>2 <i class="fas fa-star"></i></span><div class="rating-bar"><div class="rating-bar-fill" style="width: 3%;"></div></div> (55)</div>
+                    <div class="rating-bar-group"><span>1 <i class="fas fa-star"></i></span><div class="rating-bar"><div class="rating-bar-fill" style="width: 2%;"></div></div> (37)</div>
+                </div>
+
+                <div class="individual-reviews">
+                    <h3>Customer Testimonials</h3>
+                    
+                    <div class="review-filters">
+                        <div class="filter-tab active" data-filter="all">All (1850)</div>
+                        <div class="filter-tab" data-filter="mindblowing">Mindblowing (5★)</div>
+                        <div class="filter-tab" data-filter="amazing">Amazing (4★+)</div> 
+                        <div class="filter-tab" data-filter="good">Good (3★)</div>
+                        <div class="filter-tab" data-filter="least">Least (1-2★)</div>
+                    </div>
+
+                    <div class="review-list">
+                        
+                        <div class="review-item" data-rating="5">
+                            <div class="review-header-info">
+                                <img src="https://i.imgur.com/kP4qA3x.png" alt="Avatar" class="review-avatar">
+                                <div><span class="name">Thomas Darnian</span><span class="role">Father</span></div>
+                            </div>
+                            <p>"It was honor to cooperate with talented people from Realitioo. If we will search for a new living. I will come back!"</p>
+                            <span class="date">8:35 PM - Jan 6, 2022</span>
+                            <div class="stars">★★★★★</div>
+                        </div>
+
+                        <div class="review-item" data-rating="5">
+                            <div class="review-header-info">
+                                <img src="https://i.imgur.com/gK9qQ4n.png" alt="Avatar" class="review-avatar">
+                                <div><span class="name">Pavel Saradinsky</span><span class="role">Granddad</span></div>
+                            </div>
+                            <p>"Nothing better, than happy kids. Easy-peasy with Realitioo. Much appreciate your work."</p>
+                            <span class="date">8:35 PM - Jan 6, 2022</span>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                        
+                        <div class="review-item" data-rating="4">
+                            <div class="review-header-info">
+                                <img src="https://i.imgur.com/0F9kR7V.png" alt="Avatar" class="review-avatar">
+                                <div><span class="name">Eliska Trebalska</span><span class="role">Mother</span></div>
+                            </div>
+                            <p>"With Realitioo we have been able move to another country in a 4 weeks. Incredible!"</p>
+                            <span class="date">8:35 PM - Jan 4, 2022</span>
+                            <div class="stars">★★★★☆</div>
+                        </div>
+
+                        <div class="review-item" data-rating="5">
+                            <div class="review-header-info">
+                                <img src="https://i.imgur.com/bW3pD7H.png" alt="Avatar" class="review-avatar">
+                                <div><span class="name">Jurek Jaliandro</span><span class="role">Father</span></div>
+                            </div>
+                            <p>"First touch with Realitioo and much appreciate their patient with our requirments. It's not for everyone and you did an amazing job moving our family to dream living."</p>
+                            <span class="date">8:35 PM - Jan 6, 2025</span>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <button style="margin-top: 20px; padding: 10px 20px; background-color: #000; color: #fff; border: none; cursor: pointer;">Load More Reviews</button>
+
+                </div>
+            </div>
+        </div>
+        
+        <hr>
+
+        <div id="review-submission">
+            <h3>✍️ Submit Your Review</h3>
+            <form>
+                <div class="form-group rating-input">
+                    <label>Your Rating:</label>
+                    <input type="radio" id="star5_form" name="rating" value="5" />
+                    <label for="star5_form" class="star-rating"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star4_form" name="rating" value="4" />
+                    <label for="star4_form" class="star-rating"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star3_form" name="rating" value="3" />
+                    <label for="star3_form" class="star-rating"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star2_form" name="rating" value="2" />
+                    <label for="star2_form" class="star-rating"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star1_form" name="rating" value="1" />
+                    <label for="star1_form" class="star-rating"><i class="fas fa-star"></i></label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Your Name:</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="review-text">Review Comments:</label>
+                    <textarea id="review-text" rows="4" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Post Review</button>
+            </form>
+        </div>
+
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                
+                <div class="footer-about">
+                    <div class="footer-logo">DMD CLOTHING</div>
+                    <p>Premium trousers, consciously crafted in small batches using natural fabrics and meticulous finishing. Slow-fashion ethics, timeless silhouettes, and everyday comfort—made in India for people and the planet.</p>
+                    <a href="#" class="shop-button">Shop Trousers</a>
+                </div>
+                
+                <div class="footer-nav">
+                    <div><h4>SHOP</h4><ul><li><a href="#">All Trousers</a></li><li><a href="#">Formal</a></li></ul></div>
+                    <div><h4>HELP</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Refund Policy</a></li><li><a href="#">Terms & Condition</a></li></ul></div>
+                    <div><h4>ABOUT</h4><ul><li><a href="#">Our Story</a></li><li><a href="#">Sustainability</a></li></ul></div>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>CONTACT</h4>
+                    <div class="footer-contact-info">
+                        <p><i class="fas fa-phone-alt"></i> +91 7744044867</p>
+                        <p><i class="fas fa-envelope"></i> dmdcc.onlinestore@gmail.com</p>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>
+                    &copy; 2025 DMD Clothing — Made consciously in India.
+                </div>
+                <div class="payment-methods">
+                    <span><i class="fas fa-money-bill-wave"></i> UPI</span>
+                    <span><i class="fab fa-cc-visa"></i> Visa</span>
+                    <span><i class="fab fa-cc-mastercard"></i> MasterCard</span>
+                    <span><i class="fas fa-credit-card"></i> RuPay</span>
+                    <span><i class="fas fa-wallet"></i> Wallets</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT FOR ALL DYNAMIC FEATURES ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Thumbnail Switching Logic ---
+            const mainImage = document.getElementById('mainProductImage');
+            const thumbnails = document.querySelectorAll('.thumbnail-img');
+
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', () => {
+                    const newImageSrc = thumbnail.getAttribute('data-src');
+                    mainImage.src = newImageSrc;
+                    
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    thumbnail.classList.add('active');
+                });
+            });
+
+
+            // --- 2. Dynamic Review Filter Logic (FIXED DISPLAY) ---
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            const reviewItems = document.querySelectorAll('.review-item');
+
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    filterTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const filter = tab.getAttribute('data-filter');
+                    
+                    reviewItems.forEach(item => {
+                        const rating = parseInt(item.getAttribute('data-rating'));
+                        
+                        item.style.display = 'none'; 
+
+                        if (filter === 'all') {
+                            item.style.display = 'flex'; 
+                        } else if (filter === 'mindblowing' && rating === 5) {
+                            item.style.display = 'flex';
+                        } else if (filter === 'amazing' && (rating === 4 || rating === 5)) {
+                            item.style.display = 'flex';
+                        } else if (filter === 'good' && rating === 3) {
+                            item.style.display = 'flex';
+                        } else if (filter === 'least' && (rating === 1 || rating === 2)) {
+                            item.style.display = 'flex';
+                        }
+                    });
+                });
+            });
+            
+            // Set the first thumbnail to active on load
+            if (thumbnails.length > 0) {
+                thumbnails[0].classList.add('active');
+            }
+            
+            // --- 3. Accordion Logic ---
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const targetId = header.getAttribute('data-target');
+                    const targetContent = document.getElementById(targetId);
+                    
+                    const isOpening = !header.classList.contains('active');
+                    
+                    accordionHeaders.forEach(h => {
+                        if (h !== header && h.classList.contains('active')) {
+                            h.classList.remove('active');
+                            const otherTargetId = h.getAttribute('data-target');
+                            const otherContent = document.getElementById(otherTargetId);
+                            otherContent.style.display = 'none';
+                        }
+                    });
+
+                    if (isOpening) {
+                        header.classList.add('active');
+                        targetContent.style.display = 'block';
+                    } else {
+                        header.classList.remove('active');
+                        targetContent.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
